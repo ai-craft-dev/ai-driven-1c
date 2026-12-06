@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Driven 1C Engineering — Архитектор + ИИ на примере кейса 1С:ERP</title>
+  <meta name="description" content="Как изменилась разработка в 1С: человек-эксперт проектирует функционально-техническую архитектуру, а ИИ выполняет рутинную разработку, аудит и документацию. Реальный кейс 1С:ERP 2.5." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">AI-Craft<span class="brand-accent">.1C</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы страницы">
+        <a href="#paradigm">Эксперт + ИИ</a>
+        <a href="#pipeline">Конвейер решения</a>
+        <a href="#order-formula">Ордерные склады</a>
+        <a href="#artifacts">Артефакты</a>
+        <a href="#takeaways">Выводы</a>
+      </nav>
+      <a href="#pipeline" class="btn btn-sm btn-primary">Смотреть кейс</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          <span>Реальный инженерный кейс · 1С:ERP Управление предприятием 2.5</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Эксперт проектирует <span class="text-gradient">архитектуру</span>.<br />
+          ИИ берёт на себя <span class="text-gradient-amber">код и документацию</span>.
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          Подходы в разработке изменились. Сильный специалист предметной области 1С больше не тратит
+          дни на шаблонный код, XML-формы и ручное составление инструкций — он концентрируется на
+          функционально-технической архитектуре, рисках и безопасности данных, а ИИ-инженер
+          реализует рутину строго по спецификации.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#pipeline" class="btn btn-primary btn-lg">
+            <span>Интерактивная схема решения</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#paradigm" class="btn btn-ghost btn-lg">Как распределены роли</a>
+        </div>
+
+        <!-- Карточка сути кейса -->
+        <div class="case-banner glass reveal">
+          <div class="case-banner-label">РАЗБИРАЕМАЯ ЗАДАЧА</div>
+          <div class="case-banner-content">
+            <h2>Безопасное восстановление регистра накопления «Запасы и потребности» на дату среза</h2>
+            <p>
+              После обновления 1С:ERP с релиза 2021 года (где регистр отсутствовал) требовалось
+              восстановить достоверные остатки и графики обеспечения <strong>без перепроведения закрытых периодов</strong>,
+              <strong>без модификации типовой конфигурации</strong> и с <strong>полной обратимостью</strong> каждого этапа.
+            </p>
+          </div>
+        </div>
+
+        <!-- Метрики -->
+        <div class="metrics-grid reveal">
+          <div class="metric-card glass">
+            <div class="metric-value" data-count="14">0</div>
+            <div class="metric-label">задач в WBS-декомпозиции</div>
+            <div class="metric-sub">4 цели · 10 атомарных модулей</div>
+          </div>
+          <div class="metric-card glass">
+            <div class="metric-value" data-count="337">0</div>
+            <div class="metric-label">UI-элементов формы</div>
+            <div class="metric-sub">18 реквизитов · 18 команд · 5 вкладок</div>
+          </div>
+          <div class="metric-card glass">
+            <div class="metric-value" data-count="77">0</div>
+            <div class="metric-label">методов BSL</div>
+            <div class="metric-sub">27 в модуле объекта · 50 в модуле формы</div>
+          </div>
+          <div class="metric-card glass">
+            <div class="metric-value" data-count="240" data-suffix="+ КБ">0</div>
+            <div class="metric-label">проектной документации</div>
+            <div class="metric-sub">Архитектура, WBS, отчёт, PDF-инструкция</div>
+          </div>
+          <div class="metric-card glass metric-highlight">
+            <div class="metric-value" data-count="0">0</div>
+            <div class="metric-label">изменений в конфигурации</div>
+            <div class="metric-sub">Автономный .epf · 0 расхождений на сверке</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ПАРАДИГМА: ЧЕЛОВЕК-ЭКСПЕРТ ↔ ИИ -->
+    <section id="paradigm" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">НОВАЯ ПАРАДИГМА РАЗРАБОТКИ</span>
+          <h2>Почему «ИИ без эксперта» опасен, а «Эксперт + ИИ» — кратный выигрыш</h2>
+          <p>
+            В сложных системах вроде 1С:ERP одна неверная архитектурная идея способна повредить
+            себестоимость, партионный и регламентированный учёт. Поэтому ключевые решения принимает
+            человек-профессионал, а ИИ превращает их в чистый код, автопроверки и документацию.
+          </p>
+        </div>
+
+        <div class="role-filter reveal" role="tablist" aria-label="Фильтр ролей">
+          <button class="filter-btn active" data-filter="all">Показать связку целиком</button>
+          <button class="filter-btn" data-filter="human">Фокус эксперта-архитектора</button>
+          <button class="filter-btn" data-filter="ai">Фокус ИИ-инженера</button>
+        </div>
+
+        <div class="duality-grid reveal" id="dualityGrid">
+          <!-- Пара 1 -->
+          <article class="duality-row glass">
+            <div class="duality-col col-human">
+              <div class="role-pill pill-human">Эксперт 1С · Архитектура</div>
+              <h3>Запрет перепроведения закрытых периодов и «Ввода остатков»</h3>
+              <p>
+                Определил жёсткие границы (Out of Scope): документ <code>ВводОстатковТоваров</code>
+                категорически запрещён из-за задвоения <code>ТоварыНаСкладах</code>, себестоимости
+                и реглучёта. Выбран безопасный путь: автономный <code>.epf</code>, адресное переформирование
+                и <code>КорректировкаРегистров</code> с <code>Проведение = Запретить</code>.
+              </p>
+            </div>
+            <div class="duality-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+            <div class="duality-col col-ai">
+              <div class="role-pill pill-ai">ИИ · Реализация и контроль</div>
+              <h3>Формализованная спецификация и строгая изоляция</h3>
+              <p>
+                Зафиксировал требования в документе архитектуры (91 КБ), провёл декомпозицию на
+                14 независимых задач WBS и реализовал код, который записывает движения исключительно в
+                <code>РН.ЗапасыИПотребности</code>, не затрагивая ни один смежный контур.
+              </p>
+            </div>
+          </article>
+
+          <!-- Пара 2 -->
+          <article class="duality-row glass">
+            <div class="duality-col col-human">
+              <div class="role-pill pill-human">Эксперт 1С · Предметная область</div>
+              <h3>Тонкости ERP: 12 видов заказов, ордерные склады, цеховые кладовые</h3>
+              <p>
+                Учёл оба направления временного разрыва на ордерных складах в <code>ТоварыКОтгрузке</code>,
+                защитил цеховые кладовые (<code>СтруктураПредприятия</code>) от обнуления, задал умный отбор
+                незакрытых заказов через 9 «старых» регистров и подбор приходных ордеров через
+                <code>ТоварыКПоступлению</code>.
+              </p>
+            </div>
+            <div class="duality-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+            <div class="duality-col col-ai">
+              <div class="role-pill pill-ai">ИИ · Генерация кода и запросов</div>
+              <h3>Пакетные запросы по стандартам и карта метаданных</h3>
+              <p>
+                Сгенерировал верифицированную карту 12 видов заказов и 12 финансовых документов отгрузки,
+                написал параметризованные пакетные запросы с индексированными ВТ и явным <code>УНИЧТОЖИТЬ</code>,
+                исключив разыменование через точку и вложенные подзапросы.
+              </p>
+            </div>
+          </article>
+
+          <!-- Пара 3 -->
+          <article class="duality-row glass">
+            <div class="duality-col col-human">
+              <div class="role-pill pill-human">Эксперт 1С · Надёжность</div>
+              <h3>Полная обратимость, порционность и защита от «зависания»</h3>
+              <p>
+                Спроектировал 3-этапный пошаговый процесс с режимом dry-run (предпросмотр),
+                автоснимком исходных движений в XML до старта, переиспользованием помеченных корректировок
+                (1 склад = 1 документ) и разбиением на короткие транзакции с кнопкой «Прервать».
+              </p>
+            </div>
+            <div class="duality-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+            <div class="duality-col col-ai">
+              <div class="role-pill pill-ai">ИИ · UI, асинхронность и аудит</div>
+              <h3>Управляемая форма (337 элементов), XDTO-сериализация и аудит</h3>
+              <p>
+                Собрал сложную управляемую форму <code>Form.form</code> с 5 вкладками и 18 командами,
+                реализовал асинхронную работу с файлами 8.3 (<code>СуществуетАсинх</code>,
+                <code>ЗаписатьАсинх</code>), порционный цикл через <code>ПодключитьОбработчикОжидания</code>
+                и провёл построчный технический аудит.
+              </p>
+            </div>
+          </article>
+
+          <!-- Пара 4 -->
+          <article class="duality-row glass">
+            <div class="duality-col col-human">
+              <div class="role-pill pill-human">Эксперт 1С · Приёмка и эксплуатация</div>
+              <h3>Тестирование на реальной базе и бизнес-валидация</h3>
+              <p>
+                Выполнил первичный прогон в 1С:Предприятии, выявил нюансы с заказами с отрицательным
+                остатком и порядком сортировки очереди, согласовал финальные критерии приёмки
+                (<code>0</code> расхождений на сверке и корректный остаток в «Обеспечении потребностей»).
+              </p>
+            </div>
+            <div class="duality-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+            <div class="duality-col col-ai">
+              <div class="role-pill pill-ai">ИИ · Документация и инструкции</div>
+              <h3>Полный комплект документации и PDF-инструкция администратора</h3>
+              <p>
+                Автоматически подготовил технический отчёт о реализации с реестром всех 18 кнопок и
+                цепочек вызовов, а также подробную иллюстрированную <strong>Инструкцию администратора</strong>
+                (Markdown + PDF) с регламентом запуска, сценариями отката и FAQ.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ИНТЕРАКТИВНЫЙ АНИМИРОВАННЫЙ КОНВЕЙЕР -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">ИНТЕРАКТИВНАЯ АРХИТЕКТУРА</span>
+          <h2>Пошаговый конвейер восстановления регистра «Запасы и потребности»</h2>
+          <p>
+            Строгий порядок фаз гарантирует математическую точность: сначала восстанавливаются
+            движения незакрытых заказов и их накладных, и только затем рассчитывается дельта наличия.
+            Кликните по любому этапу или запустите анимацию потока.
+          </p>
+        </div>
+
+        <div class="pipeline-controls reveal">
+          <div class="pipeline-mode-switch" role="group" aria-label="Режим схемы">
+            <button class="mode-btn active" id="modeForward" data-mode="forward">
+              <span class="dot-cyan"></span> Основной поток восстановления
+            </button>
+            <button class="mode-btn" id="modeRollback" data-mode="rollback">
+              <span class="dot-amber"></span> Сценарий безопасного отката
+            </button>
+          </div>
+          <button class="btn btn-primary btn-sm" id="playPipelineBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span id="playPipelineLabel">Запустить анимацию</span>
+          </button>
+        </div>
+
+        <!-- Визуальная схема-конвейер -->
+        <div class="pipeline-board glass reveal" id="pipelineBoard" data-mode="forward">
+          <div class="pipeline-track">
+            <!-- Узел 0 -->
+            <button class="pipe-node active" data-step="0" type="button">
+              <div class="pipe-step-num">00</div>
+              <div class="pipe-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <div class="pipe-title">Настройки</div>
+              <div class="pipe-meta">Дата среза 00:00 · права · склады</div>
+            </button>
+
+            <div class="pipe-connector" data-conn="0">
+              <div class="conn-line"><span class="conn-packet"></span></div>
+            </div>
+
+            <!-- Узел 1 -->
+            <button class="pipe-node" data-step="1" type="button">
+              <div class="pipe-step-num">01</div>
+              <div class="pipe-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div class="pipe-title">Этап 1: Заказы</div>
+              <div class="pipe-meta">9 регистров · XML-снимок · по 25 док.</div>
+            </button>
+
+            <div class="pipe-connector" data-conn="1">
+              <div class="conn-line"><span class="conn-packet"></span></div>
+            </div>
+
+            <!-- Узел 2 -->
+            <button class="pipe-node" data-step="2" type="button">
+              <div class="pipe-step-num">02</div>
+              <div class="pipe-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <div class="pipe-title">Этап 2: Дельта</div>
+              <div class="pipe-meta">Ордерные склады · 1 склад = 1 док.</div>
+            </button>
+
+            <div class="pipe-connector" data-conn="2">
+              <div class="conn-line"><span class="conn-packet"></span></div>
+            </div>
+
+            <!-- Узел 3 -->
+            <button class="pipe-node" data-step="3" type="button">
+              <div class="pipe-step-num">03</div>
+              <div class="pipe-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="pipe-title">Этап 3: Сверка</div>
+              <div class="pipe-meta">Витрины · проверка · 0 расхождений</div>
+            </button>
+          </div>
+
+          <!-- Панель подробностей активного шага -->
+          <div class="pipeline-detail" id="pipelineDetail" aria-live="polite">
+            <!-- Заполняется динамически из app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ИНТЕРАКТИВНЫЙ РАЗБОР ФОРМУЛЫ ОРДЕРНЫХ СКЛАДОВ -->
+    <section id="order-formula" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">ГЛУБИНА ЭКСПЕРТИЗЫ 1С:ERP</span>
+          <h2>Почему нельзя просто скопировать «ТоварыНаСкладах»</h2>
+          <p>
+            На ордерных складах финансовый документ и расходный ордер часто разнесены по датам.
+            Обычный перенос остатков дал бы пересорт и «зависший» резерв. Эксперт заложил в
+            архитектуру двунаправленную поправку по регистру <code>ТоварыКОтгрузке</code>.
+          </p>
+        </div>
+
+        <div class="formula-card glass reveal">
+          <div class="formula-expression">
+            <span class="f-term f-result">Эталон ВНаличии</span>
+            <span class="f-op">=</span>
+            <span class="f-term f-base" id="fTermBase">ТоварыНаСкладах</span>
+            <span class="f-op">−</span>
+            <span class="f-term f-minus" id="fTermMinus">КОтгрузке (фин. док.)</span>
+            <span class="f-op">+</span>
+            <span class="f-term f-plus" id="fTermPlus">КОформлению (ордер)</span>
+          </div>
+
+          <div class="scenario-tabs" role="tablist" aria-label="Сценарии складского учёта">
+            <button class="scenario-btn active" data-scenario="standard">1. Неордерный склад</button>
+            <button class="scenario-btn" data-scenario="fin-first">2. Сначала финдокумент → потом ордер</button>
+            <button class="scenario-btn" data-scenario="order-first">3. Сначала ордер → потом финдокумент</button>
+          </div>
+
+          <div class="scenario-viz" id="scenarioViz">
+            <!-- Заполняется динамически из app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. АРТЕФАКТЫ ПРОЦЕССА -->
+    <section id="artifacts" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">ОТ АРХИТЕКТУРЫ ДО ЭКСПЛУАТАЦИИ</span>
+          <h2>Полный цикл артефактов, созданных в связке «Эксперт + ИИ»</h2>
+          <p>
+            ИИ-разработка — это не «написать один скрипт в чате». Это системный инженерный конвейер:
+            архитектура, декомпозиция, код с аудитом и готовая документация для администраторов.
+          </p>
+        </div>
+
+        <div class="artifacts-shell glass reveal">
+          <div class="artifact-tabs" role="tablist" aria-label="Артефакты кейса">
+            <button class="artifact-tab active" data-artifact="arch">
+              <span class="tab-index">01</span>
+              <span class="tab-label">Архитектура<small>91 КБ · 10 решений</small></span>
+            </button>
+            <button class="artifact-tab" data-artifact="wbs">
+              <span class="tab-index">02</span>
+              <span class="tab-label">Схема WBS<small>41 КБ · 14 задач</small></span>
+            </button>
+            <button class="artifact-tab" data-artifact="code">
+              <span class="tab-index">03</span>
+              <span class="tab-label">Код и форма<small>80 КБ · 77 методов</small></span>
+            </button>
+            <button class="artifact-tab" data-artifact="manual">
+              <span class="tab-index">04</span>
+              <span class="tab-label">Инструкция админа<small>28 КБ + PDF</small></span>
+            </button>
+          </div>
+
+          <div class="artifact-panel" id="artifactPanel">
+            <!-- Панель 1: Архитектура -->
+            <div class="artifact-pane active" data-pane="arch">
+              <div class="pane-grid">
+                <div>
+                  <h3>Функционально-техническая архитектура</h3>
+                  <p class="pane-lead">
+                    Документ фиксирует бизнес-цель, границы решения (In Scope / Out of Scope),
+                    маппинг полей, диаграммы последовательности и 10 согласованных архитектурных решений
+                    ещё до написания первой строки кода.
+                  </p>
+                  <ul class="check-list">
+                    <li>Автономный файл <code>.epf</code> — нулевое вмешательство в конфигурацию и расширения</li>
+                    <li>Безусловный фильтр <code>Склад ССЫЛКА Справочник.Склады</code> — защита цеховых кладовых</li>
+                    <li>Порционность через <code>ПодключитьОбработчикОжидания</code> (25 документов / 1 склад)</li>
+                    <li>Переиспользование помеченных на удаление <code>КорректировкаРегистров</code> без дублей</li>
+                  </ul>
+                </div>
+                <div class="mini-card-stack">
+                  <div class="mini-stat">
+                    <span class="mini-stat-k">Исключённый риск №1</span>
+                    <span class="mini-stat-v">Запрет <code>ВводОстатковТоваров</code> — сохранность себестоимости и реглучёта</span>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="mini-stat-k">Исключённый риск №2</span>
+                    <span class="mini-stat-v">Отсутствие перепроведения закрытых периодов</span>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="mini-stat-k">Исключённый риск №3</span>
+                    <span class="mini-stat-v">Жёсткое отсечение заказов с отрицательным остатком на Этапе 1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Панель 2: Схема WBS -->
+            <div class="artifact-pane" data-pane="wbs">
+              <h3>Иерархическая декомпозиция (WBS) — 14 задач</h3>
+              <p class="pane-lead">
+                ИИ автоматически разложил архитектуру на 4 цели верхнего уровня и 10 атомарных задач
+                с таблицей зависимостей «Поставщик → Потребитель» и лимитом размера модулей.
+              </p>
+              <div class="wbs-grid">
+                <div class="wbs-group">
+                  <div class="wbs-head">1.0 Каркас и валидация</div>
+                  <div class="wbs-item"><span>1.1</span> Права, даты, карта 12 видов заказов</div>
+                  <div class="wbs-item"><span>1.2</span> Инициализация формы и асинхронный выбор пути</div>
+                </div>
+                <div class="wbs-group">
+                  <div class="wbs-head">2.0 Этап 1: Незакрытые заказы</div>
+                  <div class="wbs-item"><span>2.1</span> Умный отбор по 9 старым регистрам</div>
+                  <div class="wbs-item"><span>2.2</span> Связанные накладные и приходные ордера</div>
+                  <div class="wbs-item"><span>2.3</span> Автоснимок в XML (XDTO) и откат</div>
+                  <div class="wbs-item"><span>2.4</span> Порционное переформирование по 25 док.</div>
+                </div>
+                <div class="wbs-group">
+                  <div class="wbs-head">3.0 Этап 2: Дельта наличия</div>
+                  <div class="wbs-item"><span>3.1</span> Пакетный запрос эталона и дельты</div>
+                  <div class="wbs-item"><span>3.2</span> Корректировки по складам (1 склад = 1 док.)</div>
+                  <div class="wbs-item"><span>3.3</span> Реестр корректировок и выборочный откат</div>
+                </div>
+                <div class="wbs-group">
+                  <div class="wbs-head">4.0 Этап 3: Витрины и сверка</div>
+                  <div class="wbs-item"><span>4.1</span> Очередь распределения, проверка и сверка = 0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Панель 3: Код и форма -->
+            <div class="artifact-pane" data-pane="code">
+              <div class="pane-grid">
+                <div>
+                  <h3>Реализация и технический аудит</h3>
+                  <p class="pane-lead">
+                    Сгенерированы управляемая форма <code>Form.form</code> (337 UI-элементов, 0 дублей ID),
+                    <code>ObjectModule.bsl</code> (27 методов) и <code>Module.bsl</code> (50 методов, включая
+                    6 клиентских <code>Асинх</code>).
+                  </p>
+                  <ul class="check-list">
+                    <li>Короткая транзакция на каждый документ с <code>Попытка ... Исключение</code></li>
+                    <li>Асинхронная работа с файлами 8.3 без модальных вызовов</li>
+                    <li>Передача снимка через временное хранилище без отправки <code>ТаблицаЗначений</code> на клиент</li>
+                    <li>Исправлены все замечания первичного прогона в 1С:Предприятии</li>
+                  </ul>
+                </div>
+                <div class="code-window">
+                  <div class="code-header">
+                    <span class="code-dots"><i></i><i></i><i></i></span>
+                    <span class="code-title">ObjectModule.bsl · Адресное переформирование</span>
+                  </div>
+                  <pre class="code-block"><code><span class="kw">Процедура</span> <span class="fn">ПереформироватьДвиженияДокумента</span>(СсылкаНаДокумент)
+
+    <span class="cm">// Короткая транзакция: не затрагивает смежные регистры</span>
+    <span class="kw">НачатьТранзакцию</span>();
+    <span class="kw">Попытка</span>
+        НаборЗаписей = РегистрыНакопления.ЗапасыИПотребности
+            .<span class="fn">СоздатьНаборЗаписей</span>();
+        НаборЗаписей.Отбор.Регистратор.<span class="fn">Установить</span>(СсылкаНаДокумент);
+
+        <span class="cm">// Штатный метод ERP: только ЗапасыИПотребности</span>
+        РегистрыНакопления.ЗапасыИПотребности
+            .<span class="fn">СформироватьИЗаписатьДвижения</span>(
+                НаборЗаписей, СсылкаНаДокумент, <span class="kw">Истина</span>);
+
+        <span class="kw">ЗафиксироватьТранзакцию</span>();
+    <span class="kw">Исключение</span>
+        <span class="kw">Если</span> <span class="fn">ТранзакцияАктивна</span>() <span class="kw">Тогда</span>
+            <span class="kw">ОтменитьТранзакцию</span>();
+        <span class="kw">КонецЕсли</span>;
+        <span class="kw">ВызватьИсключение</span>;
+    <span class="kw">КонецПопытки</span>;
+
+<span class="kw">КонецПроцедуры</span></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Панель 4: Инструкция администратора -->
+            <div class="artifact-pane" data-pane="manual">
+              <div class="pane-grid">
+                <div>
+                  <h3>Готовая инструкция администратора (MD + PDF)</h3>
+                  <p class="pane-lead">
+                    Рутина, на которую у разработчиков обычно не остаётся времени, формируется ИИ
+                    синхронно с кодом — с точными названиями кнопок, предупреждениями и сценариями отката.
+                  </p>
+                  <ul class="check-list">
+                    <li>Чек-лист подготовки (бэкап, тех. окно, папка для XML-снимков, роль <code>ПолныеПрава</code>)</li>
+                    <li>Пошаговый регламент всех 3 этапов с пояснением каждой из 18 кнопок</li>
+                    <li>Инструкция по безопасному откату Этапа 2 и Этапа 1 (из XML-файла)</li>
+                    <li>Раздел диагностики протокола и ответов на частые вопросы (FAQ)</li>
+                  </ul>
+                </div>
+                <div class="manual-preview">
+                  <div class="manual-badge">ЭКСПЛУАТАЦИОННЫЙ ДОКУМЕНТ</div>
+                  <h4>Инструкция администратора.pdf</h4>
+                  <div class="manual-toc">
+                    <div><span>1.</span> Назначение и принцип безопасности</div>
+                    <div><span>2.</span> Подготовка к запуску на тестовой и рабочей базе</div>
+                    <div><span>3.</span> Настройка параметров отбора и видов заказов</div>
+                    <div><span>4.</span> Пошаговый порядок выполнения (Этапы 1 → 2 → 3)</div>
+                    <div><span>5.</span> Порядок отката изменений (Этап 2 и XML-снимок)</div>
+                    <div><span>6.</span> Диагностика, протокол и частые ситуации (FAQ)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ВЫВОДЫ -->
+    <section id="takeaways" class="section">
+      <div class="container">
+        <div class="takeaways-box glass reveal">
+          <div class="section-header compact">
+            <span class="section-tag">ГЛАВНЫЙ ВЫВОД</span>
+            <h2>Будущее разработки — не «ИИ вместо человека», а «Эксперт, усиленный ИИ»</h2>
+          </div>
+
+          <div class="takeaways-grid">
+            <div class="takeaway-item">
+              <div class="takeaway-num">01</div>
+              <h3>Архитектура остаётся за профессионалом</h3>
+              <p>
+                Понимание бизнес-контуров 1С:ERP, рисков закрытых периодов и тонкостей регистров —
+                фундамент, без которого генерация кода превращается в генерацию проблем.
+              </p>
+            </div>
+            <div class="takeaway-item">
+              <div class="takeaway-num">02</div>
+              <h3>Рутина и документация уходят к ИИ</h3>
+              <p>
+                Декомпозиция WBS, сотни элементов управляемых форм, типовые обвязки, асинхронные
+                диалоги, технические отчёты и PDF-инструкции создаются в разы быстрее и полнее.
+              </p>
+            </div>
+            <div class="takeaway-item">
+              <div class="takeaway-num">03</div>
+              <h3>Качество результата растёт</h3>
+              <p>
+                Освободившееся время эксперт вкладывает в продуманную обратимость, защиту данных
+                и проверку граничных сценариев — решение сразу готово к промышленной эксплуатации.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-name">AI-Craft<span class="brand-accent">.1C</span></span>
+        <span class="footer-sep">·</span>
+        <span class="footer-note">Кейс новой парадигмы разработки в 1С:ERP</span>
+      </div>
+      <div class="footer-note">
+        Все данные обезличены · Чистая архитектура и инженерная практика
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
